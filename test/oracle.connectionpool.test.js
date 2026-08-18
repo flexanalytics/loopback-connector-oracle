@@ -27,13 +27,33 @@ describe('Oracle connector', function() {
     db = new DataSource(require('../'), config);
     db.connect(function() {
       const info = db.connector.pool;
-      info.should.have.property('connectionsOpen', 1);
+      // poolMin defaults to 0, matching oracledb's own default, so a freshly
+      // created pool holds no connections until one is requested.
+      info.should.have.property('connectionsOpen', 0);
       info.should.have.property('connectionsInUse', 0);
       info.should.have.property('poolMax', 10);
-      info.should.have.property('poolMin', 1);
+      info.should.have.property('poolMin', 0);
       info.should.have.property('poolIncrement', 1);
       info.should.have.property('poolTimeout', 60);
       db.disconnect(done);
+    });
+  });
+
+  it('should honour explicitly configured zero values', function(done) {
+    // Regression test: these were resolved with `a || b || c`, so a caller
+    // passing 0 silently got the built-in default instead.
+    const zeroConfig = Object.assign({}, config, {
+      poolMin: 0,
+      poolTimeout: 0,
+      stmtCacheSize: 0,
+    });
+    const zeroDb = new DataSource(require('../'), zeroConfig);
+    zeroDb.connect(function() {
+      const info = zeroDb.connector.pool;
+      info.should.have.property('poolMin', 0);
+      info.should.have.property('poolTimeout', 0);
+      info.should.have.property('stmtCacheSize', 0);
+      zeroDb.disconnect(done);
     });
   });
 
