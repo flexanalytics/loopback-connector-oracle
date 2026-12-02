@@ -1,5 +1,5 @@
-2026-12-02, Version 5.0.0
-=========================
+2026-12-02, Version 2.0.0 (Flex Analytics)
+=========================================
 
 Maintained fork: flexanalytics/loopback-connector-oracle (upstream is archived).
 
