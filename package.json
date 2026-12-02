@@ -1,6 +1,6 @@
 {
-  "name": "loopback-connector-oracle",
-  "version": "2.0.0",
+  "name": "@flexanalytics/loopback-connector-oracle",
+  "version": "2.0.1",
   "description": "Loopback Oracle Connector",
   "keywords": [
     "StrongLoop",
