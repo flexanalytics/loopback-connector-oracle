@@ -1,6 +1,6 @@
 {
   "name": "loopback-connector-oracle",
-  "version": "4.5.2",
+  "version": "2.0.0",
   "description": "Loopback Oracle Connector",
   "keywords": [
     "StrongLoop",
@@ -10,7 +10,7 @@
     "Connector"
   ],
   "engines": {
-    "node": ">=8"
+    "node": ">=22"
   },
   "main": "index.js",
   "scripts": {
@@ -27,11 +27,11 @@
     "setup.sh"
   ],
   "dependencies": {
-    "async": "^3.1.0",
-    "debug": "^4.1.1",
-    "loopback-connector": "^4.10.2",
+    "async": "^3.2.6",
+    "debug": "^4.4.3",
+    "loopback-connector": "^8.0.5",
     "oracledb": "6.9.0",
-    "strong-globalize": "^5.0.0"
+    "strong-globalize": "^6.0.6"
   },
   "devDependencies": {
     "bluebird": "^3.5.5",
@@ -46,7 +46,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/strongloop/loopback-connector-oracle.git"
+    "url": "https://github.com/flexanalytics/loopback-connector-oracle.git"
   },
   "copyright.owner": "IBM Corp.",
   "license": "MIT"

@@ -1,3 +1,19 @@
+2026-12-02, Version 2.0.0 (Flex Analytics)
+=========================================
+
+Maintained fork: flexanalytics/loopback-connector-oracle (upstream is archived).
+
+ * BREAKING: require Node.js 22+ (loopback-connector 8)
+
+ * upgrade loopback-connector 4.x -> 8 (msgpack5 6.1, uuid 14) and
+   strong-globalize 5 -> 6. Clears the msgpack5, uuid, cross-spawn and
+   lodash advisories. Generated SQL is unchanged apart from extra
+   parentheses around nested and/or groups.
+
+ * oracledb 6.9.0, Oracle client path option, poolMin defaults to 0
+   (earlier fork changes)
+
+
 2020-03-19, Version 4.5.2
 =========================
 
